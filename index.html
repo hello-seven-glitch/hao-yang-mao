@@ -33,7 +33,6 @@ body{padding-bottom:64px}
 .mallbar .shopname{font-family:"Songti SC","STSong","SimSun",serif;color:#f5f2eb;font-size:20px;font-weight:700;letter-spacing:3px;text-indent:3px;text-align:center;margin:0 0 10px}
 .searchrow{max-width:640px;margin:0 auto;display:flex;gap:8px}
 #search{flex:1;min-width:0;border:1px solid #c9a45c;border-radius:999px;padding:11px 16px;font-size:16px;text-align:center;background:#fff;color:#16264a;outline:none}
-#sort{border:1px solid #c9a45c;border-radius:999px;padding:11px 8px;font-size:14px;font-weight:700;text-align:center;background:#16264a;color:#e8c87a;outline:none}
 .banner{max-width:900px;margin:14px auto 0;padding:0 12px}
 .banner-in{background:linear-gradient(90deg,#16264a,#243a6b);border:1px solid #c9a45c;border-radius:16px;color:#f5f2eb;text-align:center;padding:16px 12px}
 .banner-in b{display:block;font-family:"Songti SC","STSong","SimSun",serif;font-size:22px;letter-spacing:2px;text-indent:2px;color:#e8c87a;text-align:center}
@@ -42,12 +41,12 @@ body{padding-bottom:64px}
 .tlabel{font-size:13px;font-weight:700;color:#9a7b2d;letter-spacing:2px;text-indent:2px;text-align:center;margin:8px 0 6px}
 .chips{display:grid;gap:8px;justify-content:center;text-align:center;max-width:640px;margin:0 auto}
 .chips-cat{grid-template-columns:repeat(3,1fr)}
-.chips-price{grid-template-columns:repeat(5,1fr);gap:6px}
-.chip{border:1px solid #c9a45c;background:#fff;color:#16264a;border-radius:12px;padding:0 4px;height:46px;font-size:16px;font-weight:700;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;white-space:nowrap}
-.pchip{font-size:13px;height:42px;padding:0 2px}
-.sortrow{display:flex;gap:8px;justify-content:center;align-items:center;max-width:640px;margin:10px auto 0;text-align:center}
-.sortrow .tlabel{margin:0}
-#sort{height:42px}
+.chips-price{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips-price .pchip{flex:0 0 calc((100% - 16px)/3)}
+.chips-sort{grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{border:1px solid #c9a45c;background:#fff;color:#16264a;border-radius:12px;padding:0 4px;height:46px;font-size:16px;font-weight:700;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;box-sizing:border-box;overflow:hidden}
+.pchip{font-size:15px;height:46px;padding:0 2px}
+.sortchip{font-size:15px;height:46px;padding:0 2px}
 .chip span{font-size:12px;color:#9a7b2d;margin-left:4px}
 .chip.on{background:linear-gradient(90deg,#16264a,#243a6b);color:#e8c87a}
 .chip.on span{color:#d8b878}
@@ -60,7 +59,7 @@ h2,.note,.price,.tip{text-align:center}
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:900;background:#0a1126;border-top:2px solid #c9a45c;display:flex;text-align:center}
 .bottomnav button{flex:1;background:none;border:none;color:#c8d0e0;font-size:14px;font-weight:700;letter-spacing:1px;padding:10px 0 12px;text-align:center;cursor:pointer}
 .bottomnav button b{display:block;font-size:18px;color:#e8c87a;margin-bottom:2px;text-align:center}
-/*MALL-END*/</style></head><body><div id="wx-guide" role="alert"><span class="wx-arrow">↗</span>微信里点不开购物App，点右上角 …，选“在浏览器打开”，再点一键领取购买<button id="wx-copy" type="button">复制网站链接</button><div id="wx-toast">已复制，去浏览器粘贴打开</div></div><div class="mallbar"><p class="shopname">福建快递电商优惠试营点</p><div class="searchrow"><input id="search" type="search" placeholder="搜索商品，如：抽纸、零食、面膜"></div></div><div class="toolbar" id="toolbar"><p class="tlabel">种类分类</p><div class="chips chips-cat"><button type="button" class="chip on" data-cat="全部">全部<span>418</span></button><button type="button" class="chip" data-cat="母婴">母婴<span>68</span></button><button type="button" class="chip" data-cat="美妆">美妆<span>85</span></button><button type="button" class="chip" data-cat="数码">数码<span>17</span></button><button type="button" class="chip" data-cat="食品">食品<span>55</span></button><button type="button" class="chip" data-cat="服饰">服饰<span>12</span></button><button type="button" class="chip" data-cat="家居">家居<span>53</span></button><button type="button" class="chip" data-cat="日用">日用<span>27</span></button><button type="button" class="chip" data-cat="其他">其他<span>101</span></button></div><p class="tlabel">价格分类</p><div class="chips chips-price"><button type="button" class="chip pchip on" data-lo="0" data-hi="1000000000">全部价格<span>418</span></button><button type="button" class="chip pchip" data-lo="0" data-hi="10">1-10元<span>111</span></button><button type="button" class="chip pchip" data-lo="10" data-hi="30">10-30元<span>257</span></button><button type="button" class="chip pchip" data-lo="30" data-hi="60">30-60元<span>50</span></button><button type="button" class="chip pchip" data-lo="60" data-hi="100">60-100元<span>0</span></button></div><div class="sortrow"><span class="tlabel">排序</span><select id="sort" aria-label="价格排序"><option value="default">默认排序</option><option value="low">价格低到高</option><option value="high">价格高到低</option></select></div><p id="count"></p></div><div class="banner"><div class="banner-in"><b>领券下单 · 实付就是这个价</b><span>各大商城优惠券 · 优惠好物 · 共418件 · 点购买先领优惠券，领完再下单，没VIP也能领</span></div></div><main><article class="card" data-idx="0" data-cat="日用" data-price="1.7" data-name="304不锈钢镀镍圆头十字三组合螺丝平弹垫片盘头组合螺钉m3m4m5m6" data-expire="1803571199000"><img loading="lazy" referrerpolicy="no-referrer" src="https://img.alicdn.com/i1/3379851751/O1CN01iqa5s31Oo0fF7w6UI_!!4611686018427384295-0-item_pic.jpg" alt="304不锈钢镀镍圆头十字三组合螺丝平弹垫片盘头组合螺钉M3M4M5M6"><div class="body"><span class="plat">淘宝天猫 · 日用</span><h2>304不锈钢镀镍圆头十字三组合螺丝平弹垫片盘头组合螺钉M3M4M5M6</h2><p class="note">联盟价3.7元，领2元券后实付1.7元，点购买先领券再下单。</p><div class="price"><span class="plabel">领券后实付价</span>1.7元</div><p class="tip">点开实付就是这个价 · 优惠券到02月25日</p><a class="buy" href="taobao://tbopen?h5Url=https%3A%2F%2Fs.click.taobao.com%2FaN5fxKg">一键领取购买</a></div></article>
+/*MALL-END*/</style></head><body><div id="wx-guide" role="alert"><span class="wx-arrow">↗</span>微信里点不开购物App，点右上角 …，选“在浏览器打开”，再点一键领取购买<button id="wx-copy" type="button">复制网站链接</button><div id="wx-toast">已复制，去浏览器粘贴打开</div></div><div class="mallbar"><p class="shopname">福建快递电商优惠试营点</p><div class="searchrow"><input id="search" type="search" placeholder="搜索商品，如：抽纸、零食、面膜"></div></div><div class="toolbar" id="toolbar"><p class="tlabel">种类分类</p><div class="chips chips-cat"><button type="button" class="chip on" data-cat="全部">全部<span>418</span></button><button type="button" class="chip" data-cat="母婴">母婴<span>68</span></button><button type="button" class="chip" data-cat="美妆">美妆<span>85</span></button><button type="button" class="chip" data-cat="数码">数码<span>17</span></button><button type="button" class="chip" data-cat="食品">食品<span>55</span></button><button type="button" class="chip" data-cat="服饰">服饰<span>12</span></button><button type="button" class="chip" data-cat="家居">家居<span>53</span></button><button type="button" class="chip" data-cat="日用">日用<span>27</span></button><button type="button" class="chip" data-cat="其他">其他<span>101</span></button></div><p class="tlabel">价格分类</p><div class="chips chips-price"><button type="button" class="chip pchip on" data-lo="0" data-hi="1000000000">全部价格<span>418</span></button><button type="button" class="chip pchip" data-lo="0" data-hi="10">1-10元<span>111</span></button><button type="button" class="chip pchip" data-lo="10" data-hi="30">10-30元<span>257</span></button><button type="button" class="chip pchip" data-lo="30" data-hi="60">30-60元<span>50</span></button><button type="button" class="chip pchip" data-lo="60" data-hi="100">60-100元<span>0</span></button></div><p class="tlabel">排序</p><div class="chips chips-sort"><button type="button" class="chip sortchip on" data-sort="default">默认排序</button><button type="button" class="chip sortchip" data-sort="low">价格低到高</button><button type="button" class="chip sortchip" data-sort="high">价格高到低</button></div><p id="count"></p></div><div class="banner"><div class="banner-in"><b>领券下单 · 实付就是这个价</b><span>各大商城优惠券 · 优惠好物 · 共418件 · 点购买先领优惠券，领完再下单，没VIP也能领</span></div></div><main><article class="card" data-idx="0" data-cat="日用" data-price="1.7" data-name="304不锈钢镀镍圆头十字三组合螺丝平弹垫片盘头组合螺钉m3m4m5m6" data-expire="1803571199000"><img loading="lazy" referrerpolicy="no-referrer" src="https://img.alicdn.com/i1/3379851751/O1CN01iqa5s31Oo0fF7w6UI_!!4611686018427384295-0-item_pic.jpg" alt="304不锈钢镀镍圆头十字三组合螺丝平弹垫片盘头组合螺钉M3M4M5M6"><div class="body"><span class="plat">淘宝天猫 · 日用</span><h2>304不锈钢镀镍圆头十字三组合螺丝平弹垫片盘头组合螺钉M3M4M5M6</h2><p class="note">联盟价3.7元，领2元券后实付1.7元，点购买先领券再下单。</p><div class="price"><span class="plabel">领券后实付价</span>1.7元</div><p class="tip">点开实付就是这个价 · 优惠券到02月25日</p><a class="buy" href="taobao://tbopen?h5Url=https%3A%2F%2Fs.click.taobao.com%2FaN5fxKg">一键领取购买</a></div></article>
 <article class="card" data-idx="1" data-cat="母婴" data-price="2.0" data-name="当当网 2026秋小学数学计算题专项训练计算能手一二年级三四五六年级上册数学计算小达人每日一练口算题应用题级计算题每日一练" data-expire="1798646399000"><img loading="lazy" referrerpolicy="no-referrer" src="https://img.alicdn.com/i2/1049653664/O1CN01Ol4wCV1cwAKmSmVM7_!!4611686018427384224-0-item_pic.jpg" alt="当当网 2026秋小学数学计算题专项训练计算能手一二年级三四五六年级上册数学计算小达人每日一练口算题应用题级计算题每日一练"><div class="body"><span class="plat">淘宝天猫 · 母婴</span><h2>当当网 2026秋小学数学计算题专项训练计算能手一二年级三四五六年级上册数学计算小达人每日一练口算题应用题级计算题每日一练</h2><p class="note">联盟价9元，领7元券后实付2元，点购买先领券再下单。</p><div class="price"><span class="plabel">领券后实付价</span>2元</div><p class="tip">点开实付就是这个价 · 优惠券到12月30日</p><a class="buy" href="taobao://tbopen?h5Url=https%3A%2F%2Fs.click.taobao.com%2FOVLexKg">一键领取购买</a></div></article>
 <article class="card" data-idx="2" data-cat="母婴" data-price="2.0" data-name="当当网 口算题10000道口算天天练一二三四五六年级上册计算题应用题天天练人教版小学数学专项训练强化思维训练同步练习册每日一练" data-expire="1798732799000"><img loading="lazy" referrerpolicy="no-referrer" src="https://img.alicdn.com/i3/1049653664/O1CN01SdVn5F3vg9G1chua_!!4611686018427384224-0-item_pic.jpg" alt="当当网 口算题10000道口算天天练一二三四五六年级上册计算题应用题天天练人教版小学数学专项训练强化思维训练同步练习册每日一练"><div class="body"><span class="plat">淘宝天猫 · 母婴</span><h2>当当网 口算题10000道口算天天练一二三四五六年级上册计算题应用题天天练人教版小学数学专项训练强化思维训练同步练习册每日一练</h2><p class="note">联盟价9元，领7元券后实付2元，点购买先领券再下单。</p><div class="price"><span class="plabel">领券后实付价</span>2元</div><p class="tip">点开实付就是这个价 · 优惠券到12月31日</p><a class="buy" href="taobao://tbopen?h5Url=https%3A%2F%2Fs.click.taobao.com%2FotoUNRg">一键领取购买</a></div></article>
 <article class="card" data-idx="3" data-cat="数码" data-price="2.1" data-name="国际电工86型家用灰色暗装墙壁开关插座多孔面板一开16a五孔usb电" data-expire=""><img loading="lazy" referrerpolicy="no-referrer" src="https://img.alicdn.com/i2/2218568479396/O1CN01yQCGiT2JHQQLmdvo4_!!0-item_pic.jpg" alt="国际电工86型家用灰色暗装墙壁开关插座多孔面板一开16A五孔usb电"><div class="body"><span class="plat">淘宝天猫 · 数码</span><h2>国际电工86型家用灰色暗装墙壁开关插座多孔面板一开16A五孔usb电</h2><p class="note">联盟实付价2.1元，点购买下单就是这个价。</p><div class="price"><span class="plabel">实付价</span>2.1元</div><p class="tip">点开实付就是这个价</p><a class="buy" href="taobao://tbopen?h5Url=https%3A%2F%2Fs.click.taobao.com%2FZWLexKg">一键领取购买</a></div></article>
@@ -505,7 +504,6 @@ h2,.note,.price,.tip{text-align:center}
   var cards=[].slice.call(document.querySelectorAll('.card'));
   var main=document.querySelector('main');
   var search=document.getElementById('search');
-  var sort=document.getElementById('sort');
   var count=document.getElementById('count');
   var empty=document.getElementById('empty');
   var cat='全部', lo=0, hi=1e9;
@@ -523,8 +521,7 @@ h2,.note,.price,.tip{text-align:center}
     count.textContent='共 '+shown+' 件';
     empty.style.display=shown?'none':'block';
   }
-  function reorder(){
-    var v=sort.value;
+  function reorder(v){
     var arr=cards.slice();
     if(v==='low')arr.sort(function(a,b){return parseFloat(a.dataset.price)-parseFloat(b.dataset.price)||a.dataset.idx-b.dataset.idx;});
     else if(v==='high')arr.sort(function(a,b){return parseFloat(b.dataset.price)-parseFloat(a.dataset.price)||a.dataset.idx-b.dataset.idx;});
@@ -532,7 +529,12 @@ h2,.note,.price,.tip{text-align:center}
     arr.forEach(function(c){main.appendChild(c);});
   }
   search.addEventListener('input',apply);
-  sort.addEventListener('change',function(){reorder();apply();});
+  document.querySelectorAll('.sortchip').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.sortchip').forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');reorder(b.dataset.sort);apply();
+    });
+  });
   document.querySelectorAll('.chip[data-cat]').forEach(function(b){
     b.addEventListener('click',function(){
       document.querySelectorAll('.chip[data-cat]').forEach(function(x){x.classList.remove('on');});
